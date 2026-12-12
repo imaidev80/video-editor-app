@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#15161b" />
+    <meta name="referrer" content="no-referrer" />
+    <title>video-editor</title>
+    <link rel="icon" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./app.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong class="brand"
+        ><img src="./icon.svg" width="31" height="31" alt="" /><span>video-editor</span></strong
+      >
+      <button id="projects" data-icon="FolderOpen">
+        <span id="title">프로젝트 열기</span><i data-icon="ChevronDown"></i>
+      </button>
+      <span class="space"></span>
+      <small id="cloud"></small>
+      <button id="history" title="미저장본 및 프로젝트 파일" data-icon="History"></button>
+      <button id="settings" title="연결 설정" data-icon="Settings2"></button>
+      <button id="save" class="primary" data-icon="CloudUpload" disabled>저장</button>
+    </header>
+    <div id="alert" role="status" hidden>
+      <span></span><button id="reload">새로 불러오기</button><button id="recover">미저장본</button
+      ><button title="닫기" id="dismiss" data-icon="X"></button>
+    </div>
+    <main hidden>
+      <section class="monitor">
+        <div class="stage">
+          <small id="size"></small>
+          <button title="미리보기 확대" data-icon="Maximize" id="expand"></button>
+          <div class="frame"><canvas aria-label="미리보기"></canvas><b id="pin" hidden></b></div>
+          <button class="primary" id="first" data-icon="Plus" hidden>재료 추가</button>
+        </div>
+        <div class="transport">
+          <output id="time"></output>
+          <div>
+            <button id="prev" data-icon="StepBack" title="한 프레임 뒤로"></button
+            ><button id="play" data-icon="Play" title="재생"></button
+            ><button id="next" data-icon="StepForward" title="한 프레임 앞으로"></button>
+          </div>
+          <div>
+            <small id="frames"></small><button id="mute" data-icon="Volume2" title="소리 끄기"></button>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <nav></nav>
+        <section id="panel"></section>
+      </aside>
+      <section class="timeline">
+        <div class="toolbar">
+          <button id="undo" data-icon="Undo2" title="실행 취소"></button>
+          <button id="redo" data-icon="Redo2" title="다시 실행"></button>
+          <span class="rule"></span>
+          <button id="split" data-icon="Scissors" title="클립 나누기">나누기</button>
+          <button id="remove" data-icon="Trash2" title="클립 지우기"></button>
+          <span class="space"></span>
+          <button id="minus" data-icon="Minus" title="타임라인 축소"></button>
+          <input
+            id="zoom"
+            aria-label="타임라인 확대"
+            type="range"
+            min="1"
+            max="10"
+            step=".5"
+            value="1"
+          />
+          <button id="plus" data-icon="Plus" title="타임라인 확대"></button>
+        </div>
+        <div class="tracks">
+          <div id="labels"></div>
+          <div id="scroll"><div id="lanes"></div></div>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2></h2>
+        <span class="space"></span><button id="close" title="닫기" data-icon="X"></button>
+      </div>
+      <section id="body"></section>
+      <p id="issue" role="alert"></p>
+    </dialog>
+  </body>
+</html>
